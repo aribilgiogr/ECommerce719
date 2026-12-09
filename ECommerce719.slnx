@@ -2,5 +2,6 @@
   <Project Path="Business/Business.csproj" Id="2db0a6d9-b037-41b2-8aa0-8c9e57150521" />
   <Project Path="Core/Core.csproj" Id="8471f557-c499-487b-abfe-ee4096a12424" />
   <Project Path="Data/Data.csproj" Id="2a8a05cb-9a6d-4eaa-a321-171cd27acb1d" />
+  <Project Path="UI.Web/UI.Web.csproj" Id="e490e762-51e9-4802-8424-9721385d9dce" />
   <Project Path="Utils/Utils.csproj" />
 </Solution>

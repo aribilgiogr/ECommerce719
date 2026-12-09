@@ -16,7 +16,6 @@ namespace Data.Contexts
         }
 
         // Kullanıcı ve Profil Modelleri
-        public virtual DbSet<Admin> Admins { get; set; }
         public virtual DbSet<Customer> Customers { get; set; }
         public virtual DbSet<Store> Stores { get; set; }
     }

@@ -43,22 +43,6 @@ namespace Business.Services
             await signInManager.SignOutAsync();
         }
 
-        public async Task<Reply> RegisterAdminAsync(RegisterAdminDto dto)
-        {
-            var user = new AppUser
-            {
-                Email = dto.Email,
-                UserName = dto.Email,
-                Type = MemberType.Admin
-            };
-            var result = await userManager.CreateAsync(user, dto.Password);
-            if (result.Succeeded)
-            {
-                return Reply.Success();
-            }
-            return Reply.Fail(result.Errors.Select(err => err.Description));
-        }
-
         public async Task<Reply> RegisterCustomerAsync(RegisterCustomerDto dto)
         {
             var user = new AppUser
