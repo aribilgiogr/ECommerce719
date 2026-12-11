@@ -38,19 +38,7 @@
                     <li><a class="nav-link" href="#">Blog</a></li>
                     <li><a class="nav-link" href="#">Contact us</a></li>
                 </ul>
-
-                <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
-                    <li class="mx-1">
-                        <a class="nav-link text-decoration-underline" asp-action="login" asp-controller="account">
-                            Giriş Yap
-                        </a>
-                    </li>
-                    <li class="mx-1">
-                        <a class="nav-link text-decoration-underline" asp-action="register" asp-controller="account">
-                            Kayıt Ol
-                        </a>
-                    </li>
-                </ul>
+                <partial name="_AuthNav" />
             </div>
         </div>
 

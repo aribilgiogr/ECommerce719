@@ -1,0 +1,64 @@
+﻿@using Core.Concretes.Entities
+@using Core.Concretes.Enums
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        if (user != null)
+        {
+            switch (user.Type)
+            {
+                case MemberType.Admin:
+                <li class="mx-1">
+                    <a class="nav-link" asp-action="index" asp-controller="account">
+                        Merhaba, @user.Email (Yönetici)
+                    </a>
+                </li>
+                break;
+                case MemberType.StoreOwner:
+                <li class="mx-1">
+                    <a class="nav-link" asp-action="index" asp-controller="account">
+                        Merhaba, @user.StoreProfile?.StoreName (Mağaza)
+                    </a>
+                </li>
+                break;
+                case MemberType.Customer:
+                <li class="mx-1">
+                    <a class="nav-link" asp-action="index" asp-controller="account">
+                        Merhaba, @user.CustomerProfile?.FirstName @user.CustomerProfile?.LastName (Müşteri)
+                    </a>
+                </li>
+                break;
+            }
+
+        }
+        <li class="mx-1">
+            <form method="post" asp-action="logout" asp-controller="account">
+                <button class="btn btn-danger btn-sm" type="submit">
+                    Çıkış Yap
+                </button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="mx-1">
+            <a class="nav-link text-decoration-underline" asp-action="login" asp-controller="account">
+                Giriş Yap
+            </a>
+        </li>
+        <li class="mx-1">
+            <a class="nav-link text-decoration-underline" asp-action="registercustomer" asp-controller="account">
+                Müşteri Ol
+            </a>
+        </li>
+        <li class="mx-1">
+            <a class="nav-link text-decoration-underline" asp-action="registerstore" asp-controller="account">
+                Mağaza Aç
+            </a>
+        </li>
+    }
+</ul>

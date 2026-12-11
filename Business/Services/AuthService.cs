@@ -6,6 +6,7 @@ using Data.Contexts;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Text;
 using Utils.Models;
 using Utils.UnitOfWorks;
@@ -23,6 +24,11 @@ namespace Business.Services
             this.unitOfWork = unitOfWork;
             this.signInManager = signInManager;
             this.userManager = userManager;
+        }
+
+        public Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal User)
+        {
+            throw new NotImplementedException();
         }
 
         public async Task<Reply> LoginAsync(LoginDto dto)
