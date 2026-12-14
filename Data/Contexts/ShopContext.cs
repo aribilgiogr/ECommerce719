@@ -18,6 +18,12 @@ namespace Data.Contexts
         // Kullanıcı ve Profil Modelleri
         public virtual DbSet<Customer> Customers { get; set; }
         public virtual DbSet<Store> Stores { get; set; }
+        public virtual DbSet<Product> Products { get; set; }
+        public virtual DbSet<Category> Categories { get; set; }
+        public virtual DbSet<Brand> Brands { get; set; }
+        public virtual DbSet<ProductFeature> ProductFeatures { get; set; }
+        public virtual DbSet<ProductImage> ProductImages { get; set; }
+        public virtual DbSet<ProductReview> ProductReviews { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)

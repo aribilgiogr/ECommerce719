@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
+using Utils.Extensions;
 using Utils.Models;
 using Utils.UnitOfWorks;
 
@@ -26,9 +27,37 @@ namespace Business.Services
             this.userManager = userManager;
         }
 
-        public Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal User)
+        public async Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal User)
         {
-            throw new NotImplementedException();
+            if (signInManager.IsSignedIn(User))
+            {
+                var appUser = await userManager.GetUserAsync(User);
+                if (appUser != null)
+                {
+                    var profile = new ProfileDto
+                    {
+                        Id = appUser.Id,
+                        Email = appUser.Email ?? string.Empty,
+                        MetaData = new() { ["Role"] = appUser.Type.GetDisplayName<MemberType>() }
+                    };
+
+                    switch (appUser.Type)
+                    {
+                        case MemberType.Admin:
+                            profile.DisplayName = appUser.Email ?? string.Empty;
+                            break;
+                        case MemberType.Customer:
+                            profile.DisplayName = $"{appUser.CustomerProfile?.FirstName} {appUser.CustomerProfile?.LastName}";
+                            break;
+                        case MemberType.StoreOwner:
+                            profile.DisplayName = appUser.StoreProfile?.StoreName ?? string.Empty;
+                            profile.MetaData.Add("ProductCount", appUser.StoreProfile?.Products.Count ?? 0);
+                            break;
+                    }
+                    return profile;
+                }
+            }
+            return null;
         }
 
         public async Task<Reply> LoginAsync(LoginDto dto)
