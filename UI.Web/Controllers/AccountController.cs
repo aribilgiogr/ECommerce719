@@ -16,7 +16,7 @@ namespace UI.Web.Controllers
 
         // Profil Alanı
         [Authorize]
-        public IActionResult Index() => View();
+        public async Task<IActionResult> Index() => View(await auth.GetProfileAsync(User));
 
         public IActionResult Login() => View();
 

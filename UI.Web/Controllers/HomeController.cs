@@ -1,3 +1,4 @@
+using Core.Abstracts.IServices;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using UI.Web.Models;
@@ -6,9 +7,30 @@ namespace UI.Web.Controllers
 {
     public class HomeController : Controller
     {
+        private readonly IStoreService storeService;
+
+        public HomeController(IStoreService storeService)
+        {
+            this.storeService = storeService;
+        }
+
         public IActionResult Index()
         {
-            return View();
+            var model = new HomeIndexViewModel
+            {
+                FeaturedProducts = storeService.GetProducts().Take(3)
+            };
+            return View(model);
+        }
+
+        public IActionResult ProductDetails(string slug)
+        {
+            var model = storeService.GetProductAsync(slug);
+            if (model != null)
+            {
+                return View(model);
+            }
+            return NotFound();
         }
 
         public IActionResult Privacy()

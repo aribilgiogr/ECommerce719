@@ -105,7 +105,7 @@ namespace Business.Services
             {
                 Email = dto.Email,
                 UserName = dto.Email,
-                Type = MemberType.Customer,
+                Type = MemberType.StoreOwner,
                 StoreProfile = new Store
                 {
                     StoreName = dto.StoreName,

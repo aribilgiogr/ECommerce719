@@ -23,7 +23,7 @@ namespace Business
             services.AddUnitOfWork();
 
             services.AddScoped<IAuthService, AuthService>();
-
+            services.AddScoped<IStoreService, StoreService>();
             return services;
         }
     }

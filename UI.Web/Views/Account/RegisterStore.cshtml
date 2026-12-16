@@ -5,18 +5,16 @@
     ViewData["Title"] = "Mağaza Kayıt Formu";
 }
 
-<main class="container my-5">
-    <div class="row">
-        <div class="col-md-10 col-lg-8 col-xl-7 mx-auto">
-            <div class="card border-0 rounded-0 shadow">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0 text-center">Mağaza Kayıt Formu</h5>
-                </div>
-                <form method="post">
-                    <div class="card-body">
+<!-- Start Hero Section -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-6">
+                <h1>@ViewData["Title"]</h1>
+                    <form method="post">
                         @Html.AntiForgeryToken()
                         <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-                        <div class="row g-2">
+                        <div class="row g-3 mb-3">
                             <div class="col-12">
                                 <div class="form-floating">
                                     <input class="form-control" asp-for="StoreName" />
@@ -81,15 +79,18 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-footer bg-white">
                         <div class="d-flex justify-content-between align-items-center">
                             <a asp-action="registercustomer" asp-controller="account" class="btn btn-secondary btn-sm">Müşteri Kaydı</a>
-                            <button type="submit" class="btn btn-primary btn-sm">Kayıt Ol</button>
+                        <button type="submit" class="btn btn-primary-hover-outline">Kayıt Ol</button>
                         </div>
-                    </div>
-                </form>
+                    </form>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-img-wrap">
+                    <img src="~/images/couch.png" class="img-fluid">
+                </div>
             </div>
         </div>
     </div>
-</main>
+</div>
+<!-- End Hero Section -->

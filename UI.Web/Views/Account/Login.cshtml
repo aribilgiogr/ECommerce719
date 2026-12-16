@@ -4,15 +4,14 @@
     ViewData["Title"] = "Giriş Formu";
 }
 
-<main class="container my-5">
-    <div class="row">
-        <div class="col-sm-8 col-md-6 col-lg-4 mx-auto">
-            <div class="card border-0 rounded-0 shadow">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0 text-center">Giriş Formu</h5>
-                </div>
-                <form method="post">
-                    <div class="card-body">
+<!-- Start Hero Section -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>@ViewData["Title"]</h1>
+                    <form method="post">
                         @Html.AntiForgeryToken()
                         <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
                         <div class="form-floating mb-4">
@@ -20,23 +19,27 @@
                             <label asp-for="Email"></label>
                             <span asp-validation-for="Email" class="text-danger small"></span>
                         </div>
-                        <div class="form-floating">
+                        <div class="form-floating mb-4">
                             <input class="form-control" asp-for="Password" />
                             <label asp-for="Password"></label>
                             <span asp-validation-for="Password" class="text-danger small"></span>
                         </div>
-                    </div>
-                    <div class="card-footer bg-white">
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="form-check form-switch">
                                 <input class="form-check-input" asp-for="RememberMe" role="switch" />
-                                <label asp-for="RememberMe" class="form-check-label"></label>
+                                <label asp-for="RememberMe" class="form-check-label text-white"></label>
                             </div>
-                            <button type="submit" class="btn btn-primary">Giriş Yap</button>
+                            <button type="submit" class="btn btn-primary-hover-outline">Giriş Yap</button>
                         </div>
-                    </div>
-                </form>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="hero-img-wrap">
+                    <img src="~/images/couch.png" class="img-fluid">
+                </div>
             </div>
         </div>
     </div>
-</main>
+</div>
+<!-- End Hero Section -->
