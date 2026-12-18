@@ -1,0 +1,66 @@
+﻿@using System.Globalization
+@using Core.Concretes.DTOs
+@model IEnumerable<ProductListItemDto>
+
+@{
+    ViewData["Title"] = "Mağaza";
+}
+
+<!-- Start Hero Section -->
+<div class="hero py-4">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1>Mağaza</h1>
+                </div>
+            </div>
+            <div class="col-lg-7">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Hero Section -->
+
+	
+
+<div class="untree_co-section product-section before-footer-section">
+    <div class="container">
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <!-- Start Column 1 -->
+                <div class="col-12 col-md-4 col-lg-3 mb-5">
+                    <a class="product-item" asp-action="productdetails" asp-controller="home" asp-route-slug="@product.Slug">
+                        <img src="@(product.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-fluid product-thumbnail" alt="@product.Name" />
+                        <h6 class="text-muted">@product.Store</h6>
+                        <h3 class="product-title">@product.Name</h3>
+                        <h6 class="text-muted">@product.Brand | @product.Category</h6>
+                        <strong class="product-price">@product.Price.ToString("C", CultureInfo.InvariantCulture)</strong>
+
+                        <span class="icon-cross">
+                            <img src="~/images/cross.svg" class="img-fluid">
+                        </span>
+                    </a>
+                </div>
+                <!-- End Column 1 -->
+            }
+        </div>
+        <nav aria-label="...">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link">Previous</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                <li class="page-item active">
+                    <a class="page-link" href="#" aria-current="page">2</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+

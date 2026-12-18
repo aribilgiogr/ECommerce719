@@ -1,0 +1,106 @@
+﻿@using System.Globalization
+@model ProductDetailViewModel
+@{
+    ViewData["Title"] = Model.Detail.Name;
+}
+
+<!-- Start Hero Section -->
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-lg-7">
+                <div class="intro-excerpt text-white">
+                    <h6>@Model.Detail.Brand | @Model.Detail.Category</h6>
+                    <h1>@Model.Detail.Name</h1>
+                    <p class="mb-2">@Model.Detail.Description</p>
+                    <h3 class="mb-4">@Model.Detail.Price.ToString("C", CultureInfo.InvariantCulture)</h3>
+                    @if (Model.Detail.StockStatus)
+                    {
+                        <a href="" class="btn btn-secondary me-2">Sepete Ekle</a>
+                    }
+                    else
+                    {
+                        <span class="text-warning">Stokta Yok!</span>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-img-wrap">
+                    <img src="@(Model.Detail.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-thumbnail img-fluid" alt="@Model.Detail.Name" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Hero Section -->
+@if (Model.CategoryProducts.Any())
+{
+    <!-- Start Category Product Section -->
+    <div class="product-section py-5">
+        <div class="container">
+            <h2></h2>
+            <div class="row">
+                <!-- Start Column 1 -->
+                <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+                    <h2 class="mb-4 section-title">Diğer @Model.Detail.Category Ürünleri</h2>
+                    <p><a href="shop.html" class="btn">Keşfet</a></p>
+                </div>
+                <!-- End Column 1 -->
+                @foreach (var product in Model.CategoryProducts)
+                {
+                    <!-- Start Product Column -->
+                    <div class="col-12 col-md-3 mb-5 mb-md-0">
+                        <a class="product-item" href="cart.html">
+                            <img src="@(product.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-fluid product-thumbnail" alt="@product.Name" />
+                            <h6 class="text-muted">@product.Store</h6>
+                            <h3 class="product-title">@product.Name</h3>
+                            <h6 class="text-muted">@product.Brand | @product.Category</h6>
+                            <strong class="product-price">@product.Price.ToString("C", CultureInfo.InvariantCulture)</strong>
+
+                            <span class="icon-cross">
+                                <img src="~/images/cross.svg" class="img-fluid">
+                            </span>
+                        </a>
+                    </div>
+                    <!-- End Product Column -->
+                }
+            </div>
+        </div>
+    </div>
+    <!-- End Category Product Section -->
+}
+@if (Model.BrandProducts.Any())
+{
+    <!-- Start Brand Product Section -->
+    <div class="product-section py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Start Column 1 -->
+                <div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+                    <h2 class="mb-4 section-title">Diğer @Model.Detail.Brand Ürünleri</h2>
+                    <p><a href="shop.html" class="btn">Keşfet</a></p>
+                </div>
+                <!-- End Column 1 -->
+                @foreach (var product in Model.BrandProducts)
+                {
+                    <!-- Start Product Column -->
+                    <div class="col-12 col-md-3 mb-5 mb-md-0">
+                        <a class="product-item" href="cart.html">
+                            <img src="@(product.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-fluid product-thumbnail" alt="@product.Name" />
+                            <h6 class="text-muted">@product.Store</h6>
+                            <h3 class="product-title">@product.Name</h3>
+                            <h6 class="text-muted">@product.Brand | @product.Category</h6>
+                            <strong class="product-price">@product.Price.ToString("C", CultureInfo.InvariantCulture)</strong>
+
+                            <span class="icon-cross">
+                                <img src="~/images/cross.svg" class="img-fluid">
+                            </span>
+                        </a>
+                    </div>
+                    <!-- End Product Column -->
+                }
+            </div>
+        </div>
+    </div>
+    <!-- End Brand Product Section -->
+}

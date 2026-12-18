@@ -14,7 +14,9 @@ namespace Core.Concretes.DTOs
         public bool StockStatus => StockQuantity > 0;
         public int StockQuantity { get; set; }
         public string Sku { get; set; } = null!;
+        public string BrandId { get; set; } = null!;
         public string Brand { get; set; } = null!;
+        public string CategoryId { get; set; } = null!;
         public string Category { get; set; } = null!;
         public string Store { get; set; } = null!;
         public string? CoverImageUrl { get; set; }
