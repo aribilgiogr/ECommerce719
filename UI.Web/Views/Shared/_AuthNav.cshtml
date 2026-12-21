@@ -1,4 +1,5 @@
-﻿@using Core.Abstracts.IServices
+﻿@using System.Globalization
+@using Core.Abstracts.IServices
 @using Core.Concretes.DTOs
 @inject IAuthService Auth
 @{
@@ -15,10 +16,29 @@
         @if (user.MetaData != null && user.MetaData.ContainsKey("Cart"))
         {
             var cart = user.MetaData["Cart"] as IEnumerable<CartItemDto>;
-            <li class="mx-1">
-                <a class="nav-link" asp-action="cart" asp-controller="home">
+            <li class="mx-1 dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                     Sepetim (@cart?.Count())
                 </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    @foreach (var item in cart ?? [])
+                    {
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                <h6>@item.ProductName</h6>
+                                <p class="small">
+                                    @item.Quantity x @item.Price.ToString("C", CultureInfo.InvariantCulture)
+                                </p>
+                            </a>
+                        </li>
+                    }
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-decoration-underline" asp-action="cart" asp-controller="shop">
+                            Alışverişi Tamamla >
+                        </a>
+                    </li>
+                </ul>
             </li>
         }
         <li class="mx-1">

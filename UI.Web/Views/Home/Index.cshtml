@@ -12,7 +12,10 @@
                 <div class="intro-excerpt">
                     <h1>Modern Interior <span clsas="d-block">Design Studio</span></h1>
                     <p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
-                    <p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#" class="btn btn-white-outline">Explore</a></p>
+                    <p>
+                        <a href="" class="btn btn-secondary me-2">Shop Now</a>
+                        <a href="#" class="btn btn-white-outline">Explore</a>
+                    </p>
                 </div>
             </div>
             <div class="col-lg-7">
@@ -39,7 +42,7 @@
             {
                 <!-- Start Product Column -->
                 <div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
-                    <a class="product-item" asp-action="productdetails" asp-controller="home" asp-route-slug="@product.Slug">
+                    <a class="product-item" asp-action="details" asp-controller="shop" asp-route-slug="@product.Slug">
                         <img src="@(product.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-fluid product-thumbnail" alt="@product.Name" />
                         <h6 class="text-muted">@product.Store</h6>
                         <h3 class="product-title">@product.Name</h3>

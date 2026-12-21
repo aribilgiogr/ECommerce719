@@ -28,7 +28,7 @@ app.MapStaticAssets();
 app.MapControllerRoute(
     name: "product-detail",
     pattern: "p/{slug}",
-    defaults: new { Controller = "Home", Action = "ProductDetails" })
+    defaults: new { Controller = "shop", Action = "details" })
     .WithStaticAssets();
 
 // Global/Varsayılan rota kurgusu

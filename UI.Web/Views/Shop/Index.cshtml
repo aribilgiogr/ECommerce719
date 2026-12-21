@@ -31,7 +31,7 @@
             {
                 <!-- Start Column 1 -->
                 <div class="col-12 col-md-4 col-lg-3 mb-5">
-                    <a class="product-item" asp-action="productdetails" asp-controller="home" asp-route-slug="@product.Slug">
+                    <a class="product-item" asp-action="details" asp-controller="shop" asp-route-slug="@product.Slug">
                         <img src="@(product.CoverImageUrl ?? "https://placehold.co/450?text=Ürün+Görseli+Yok")" class="img-fluid product-thumbnail" alt="@product.Name" />
                         <h6 class="text-muted">@product.Store</h6>
                         <h3 class="product-title">@product.Name</h3>

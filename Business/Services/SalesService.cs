@@ -106,7 +106,7 @@ namespace Business.Services
                 {
                     item = new CartItem
                     {
-                        CartId = dto.CartId,
+                        CartId = cart.Id,
                         ProductId = dto.ProductId,
                         Quantity = dto.Quantity
                     };

@@ -16,7 +16,9 @@
                     <h3 class="mb-4">@Model.Detail.Price.ToString("C", CultureInfo.InvariantCulture)</h3>
                     @if (Model.Detail.StockStatus)
                     {
-                        <a href="#" class="btn btn-secondary me-2">Sepete Ekle</a>
+                        <form method="post" asp-action="upsert" asp-controller="shop" asp-route-productid="@Model.Detail.Id">
+                            <button type="submit" class="btn btn-secondary me-2">Sepete Ekle</button>
+                        </form>
                     }
                     else
                     {

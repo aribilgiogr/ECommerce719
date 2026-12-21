@@ -23,26 +23,6 @@ namespace UI.Web.Controllers
             return View(model);
         }
 
-        public async Task<IActionResult> ProductDetails(string slug)
-        {
-            var detail = await storeService.GetProductAsync(slug);
-            if (detail != null)
-            {
-                var model = new ProductDetailViewModel
-                {
-                    Detail = detail,
-                    CategoryProducts = storeService.GetProductsByCategory(detail.CategoryId)
-                                                   .SkipWhile(p => p.Slug == slug)
-                                                   .Take(3),
-                    BrandProducts = storeService.GetProductsByBrand(detail.BrandId)
-                                                .SkipWhile(p => p.Slug == slug)
-                                                .Take(3)
-                };
-                return View(model);
-            }
-            return NotFound();
-        }
-
         public IActionResult Privacy()
         {
             return View();
@@ -52,11 +32,6 @@ namespace UI.Web.Controllers
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
-
-        public IActionResult Shop()
-        {
-            return View(storeService.GetProducts());
         }
     }
 }
