@@ -24,6 +24,7 @@ namespace Business
 
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IStoreService, StoreService>();
+            services.AddScoped<ISalesService, SalesService>();
             return services;
         }
     }

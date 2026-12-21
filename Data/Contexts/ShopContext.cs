@@ -24,6 +24,8 @@ namespace Data.Contexts
         public virtual DbSet<ProductFeature> ProductFeatures { get; set; }
         public virtual DbSet<ProductImage> ProductImages { get; set; }
         public virtual DbSet<ProductReview> ProductReviews { get; set; }
+        public virtual DbSet<Cart> Carts { get; set; }
+        public virtual DbSet<CartItem> CartItems { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)

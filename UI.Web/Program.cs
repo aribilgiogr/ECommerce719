@@ -24,6 +24,14 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Ürün adından oluşan url(slug) bilgisine bağımlı özel rota. Sadece uygun koşul (pattern) sağlanırsa çalışır.
+app.MapControllerRoute(
+    name: "product-detail",
+    pattern: "p/{slug}",
+    defaults: new { Controller = "Home", Action = "ProductDetails" })
+    .WithStaticAssets();
+
+// Global/Varsayılan rota kurgusu
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

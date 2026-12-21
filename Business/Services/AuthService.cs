@@ -19,12 +19,14 @@ namespace Business.Services
         private readonly IUnitOfWork<ShopContext> unitOfWork;
         private readonly UserManager<AppUser> userManager;
         private readonly SignInManager<AppUser> signInManager;
+        private readonly ISalesService salesService;
 
-        public AuthService(IUnitOfWork<ShopContext> unitOfWork, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager)
+        public AuthService(IUnitOfWork<ShopContext> unitOfWork, SignInManager<AppUser> signInManager, UserManager<AppUser> userManager, ISalesService salesService)
         {
             this.unitOfWork = unitOfWork;
             this.signInManager = signInManager;
             this.userManager = userManager;
+            this.salesService = salesService;
         }
 
         public async Task<ProfileDto?> GetProfileAsync(ClaimsPrincipal User)
@@ -48,6 +50,7 @@ namespace Business.Services
                             break;
                         case MemberType.Customer:
                             profile.DisplayName = $"{appUser.CustomerProfile?.FirstName} {appUser.CustomerProfile?.LastName}";
+                            profile.MetaData.Add("Cart", await salesService.GetCurrentCartAsync(User));
                             break;
                         case MemberType.StoreOwner:
                             profile.DisplayName = appUser.StoreProfile?.StoreName ?? string.Empty;
