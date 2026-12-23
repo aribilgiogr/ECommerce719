@@ -116,5 +116,65 @@ namespace Business.Services
             }
             return Reply.Fail("Ürün bulunamadı!");
         }
+
+        public async Task<Reply> CheckOutAsync(ClaimsPrincipal user)
+        {
+            var cart = await GetCurrentCart(user);
+            if (cart.Items.Count != 0)
+            {
+                var order = new Order
+                {
+                    CustomerId = cart.CustomerId,
+                    Items = cart.Items.Select(c => new OrderItem
+                    {
+                        ProductId = c.ProductId,
+                        UnitPrice = c.Product.Price,
+                        Quantity = c.Quantity
+                    }).ToList()
+                };
+                var repo = unitOfWork.GetRepository<Order>();
+                await repo.CreateAsync(order);
+
+                var cartRepo = unitOfWork.GetRepository<Cart>();
+                cart.Active = false;
+                cartRepo.Update(cart);
+
+                return await unitOfWork.CommitAsync();
+            }
+            return Reply.Fail();
+        }
+
+        public async Task<IEnumerable<OrderDto>> GetOrdersAsync(ClaimsPrincipal user)
+        {
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId != null)
+            {
+                var repo = unitOfWork.GetRepository<Customer>();
+                var customer = await repo.Query().FirstOrDefaultAsync(c => c.AppUserId == userId);
+                if (customer != null)
+                {
+                    var orderRepo = unitOfWork.GetRepository<Order>();
+                    var orders = await orderRepo.Query()
+                                                .Include(o => o.Items)
+                                                .ThenInclude(i => i.Product)
+                                                .Where(o => o.CustomerId == customer.Id)
+                                                .ToListAsync();
+
+                    return orders.Select(o => new OrderDto
+                    {
+                        OrderId = o.Id,
+                        OrderedAt = o.CreatedAt,
+                        Items = o.Items.Select(i => new OrderItemDto
+                        {
+                            ProductName = i.Product.Name,
+                            Quantity = i.Quantity,
+                            UnitPrice = i.UnitPrice,
+                        }),
+                        Status = o.Status
+                    });
+                }
+            }
+            return [];
+        }
     }
 }

@@ -13,5 +13,6 @@ namespace Core.Concretes.Entities
         public string? Gender { get; set; }
 
         public virtual ICollection<Cart> Carts { get; set; } = [];
+        public virtual ICollection<Order> Orders { get; set; } = [];
     }
 }

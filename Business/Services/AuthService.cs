@@ -51,6 +51,7 @@ namespace Business.Services
                         case MemberType.Customer:
                             profile.DisplayName = $"{appUser.CustomerProfile?.FirstName} {appUser.CustomerProfile?.LastName}";
                             profile.MetaData.Add("Cart", await salesService.GetCurrentCartAsync(User));
+                            profile.MetaData.Add("Orders", await salesService.GetOrdersAsync(User));
                             break;
                         case MemberType.StoreOwner:
                             profile.DisplayName = appUser.StoreProfile?.StoreName ?? string.Empty;

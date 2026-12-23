@@ -53,12 +53,35 @@ namespace UI.Web.Controllers
             {
                 TempData["Errors"] = result.Errors;
             }
-            return RedirectToAction("index");
+            return RedirectToAction("cart");
         }
 
+        [HttpPost, Authorize]
+        public async Task<IActionResult> RemoveFromCart(string productId)
+        {
+            var result = await salesService.RemoveFromCartAsync(User, productId);
+            if (!result.IsSuccess)
+            {
+                TempData["Errors"] = result.Errors;
+            }
+            return RedirectToAction("cart");
+        }
+
+        [Authorize]
         public async Task<IActionResult> Cart()
         {
             return View(await salesService.GetCurrentCartAsync(User));
+        }
+
+        [Authorize,HttpPost]
+        public async Task<IActionResult> CheckOut()
+        {
+            var result = await salesService.CheckOutAsync(User);
+            if (!result.IsSuccess)
+            {
+                TempData["Errors"] = result.Errors;
+            }
+            return RedirectToAction("cart");
         }
     }
 }
